@@ -20,7 +20,6 @@ import java.util.Optional;
 public class UrlShortenerService {
 
     private static final int SLUG_LENGTH = 6;
-    private static final String BASE_URL = "http://localhost:8080/";
 
     private final ShortUrlRepository repository;
     private final ClickEventRepository clickEventRepository;
@@ -43,7 +42,7 @@ public class UrlShortenerService {
         ShortUrl shortUrl = new ShortUrl(slug, originalUrl);
         repository.save(shortUrl);
 
-        return BASE_URL + slug;
+        return baseUrl + slug;
     }
 
     public void recordClick(ShortUrl shortUrl, HttpServletRequest request) {
