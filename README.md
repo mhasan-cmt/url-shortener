@@ -28,6 +28,26 @@ curl -X POST -H "Content-Type: application/json" -d '{"url":"https://example.com
 ```bash
 curl http://localhost:8080/api/analytics/{slug}
 ```
+## Docker
+
+```bash
+docker build -t url-shortener .
+docker run --rm -p 8080:8080 url-shortener
+```
+
+The container uses the `local` profile (in-memory H2) by default. For PostgreSQL:
+
+```bash
+docker run --rm -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=prod \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://<host>:5432/urlshortenerdb \
+  -e SPRING_DATASOURCE_USERNAME=<user> \
+  -e SPRING_DATASOURCE_PASSWORD=<password> \
+  url-shortener
+```
+
+Set `APP_BASE_URL` (with a trailing slash) to change the host in returned short URLs.
+
 ## Endpoints
 | Method | Path                        | Body                          | Response | Description |
 |--------|-----------------------------|-------------------------------|----------|-------------|
